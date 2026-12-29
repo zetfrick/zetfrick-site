@@ -1,4 +1,4 @@
-// Сайт приложения «Электробезопасность»: отдаёт файлы из public/, включая /app-ads.txt. Зависимостей нет.
+// Сайт приложений Zetfrick: отдаёт файлы из public/, включая /app-ads.txt. Зависимостей нет.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -10,6 +10,7 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
 };
 
 // Файлов мало, поэтому все читаются в память при старте; отдаётся только то, что есть в этом списке.
@@ -31,7 +32,7 @@ http.createServer((req, res) => {
   res.writeHead(file ? 200 : 404, {
     'Content-Type': file ? file.type : TYPES['.txt'],
     'Content-Length': body.length,
-    'Cache-Control': /\.(webp|png)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
+    'Cache-Control': /\.(webp|png|svg)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
     'X-Content-Type-Options': 'nosniff',
   });
   res.end(req.method === 'HEAD' ? undefined : body);
