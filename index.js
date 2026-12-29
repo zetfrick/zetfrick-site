@@ -20,6 +20,7 @@ for (const name of fs.readdirSync(ROOT)) {
   if (type) files.set('/' + name, { type, body: fs.readFileSync(path.join(ROOT, name)) });
 }
 files.set('/', files.get('/index.html'));
+files.set('/privacy', files.get('/privacy.html'));
 
 http.createServer((req, res) => {
   const url = req.url.split('?')[0];

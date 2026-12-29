@@ -5,6 +5,9 @@
 Одностраничный сайт со всеми приложениями и играми. В корне лежит `app-ads.txt`
 для рекламных сетей: https://zetfrick.bothost.tech/app-ads.txt
 
+Политика конфиденциальности «Электробезопасности»: https://zetfrick.bothost.tech/privacy (`public/privacy.html`).
+Тот же текст лежит в `ElectroBezopasnost/tools/store-docs/publish.js`, менять нужно в обоих местах.
+
 - `index.js` — сервер на Node.js без зависимостей, порт 3000 (или из `PORT`);
 - `public/` — страница, картинки и `app-ads.txt`.
 
