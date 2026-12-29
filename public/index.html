@@ -5,122 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zetfrick — приложения и игры для Android</title>
 <meta name="description" content="Приложения Zetfrick для Android: Электробезопасность, Дедлайн, Элементарно!, Карта щитка, Veil и игры.">
-<link rel="icon" href="favicon.svg">
-<style>
-:root{--bg:#f6f7f9;--ink:#1c2430;--soft:#56616f;--line:#d8dde4;--btn:#1c2430;--on-btn:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#12161c;--ink:#eceff3;--soft:#a4aebb;--line:#2c343f;--btn:#eceff3;--on-btn:#12161c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:72px 0 56px}
-.brand{font-weight:600;margin:0 0 12px;color:var(--soft)}
-h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:12em;text-wrap:balance}
-h2{font-size:1.75rem;line-height:1.2;margin:20px 0 10px}
-h3{font-size:1.2rem;margin:0 0 4px}
-p{margin:0}
-article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
-.about p{color:var(--soft);max-width:30em}
-.icon{display:block;border-radius:17px}
-.btn{display:inline-block;margin-top:22px;background:var(--btn);color:var(--on-btn);padding:12px 22px;border-radius:11px;font-weight:600;text-decoration:none}
-.btn:hover{opacity:.88}
-:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
-.about .soon{margin-top:22px;color:var(--ink);font-weight:600}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.shots img{display:block;width:100%;height:auto;border-radius:14px}
-.games{padding:48px 0 72px;border-top:1px solid var(--line)}
-.games h2{margin:0 0 28px}
-footer{padding:24px 0 48px;border-top:1px solid var(--line)}
-footer a{color:var(--soft)}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
-li{display:flex;gap:18px;align-items:flex-start}
-li .icon{flex:none}
-li p{color:var(--soft)}
-@media (max-width:820px){header{padding:40px 0 36px}article{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0}
-.shots{grid-template-columns:repeat(3,46%);overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x proximity;scroll-padding:20px}.shots img{scroll-snap-align:start}
-ul{grid-template-columns:1fr}}
-</style>
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <p class="brand">Zetfrick</p>
-    <h1>Приложения и игры для Android</h1>
-  </header>
-  <main>
-    <article>
+<header class="top wrap">
+  <a class="brand" href="/"><img src="favicon.svg" width="36" height="36" alt="">Zetfrick</a>
+  <h1>Приложения и&nbsp;игры для Android</h1>
+  <nav aria-label="Приложения и игры">
+    <ul class="launcher">
+      <li><a href="#electro"><img class="icon" src="electro-icon.png" width="144" height="144" alt="">Электро&shy;безопас&shy;ность</a></li>
+      <li><a href="#deadline"><img class="icon" src="deadline-icon.png" width="144" height="144" alt="">Дедлайн</a></li>
+      <li><a href="#elementarno"><img class="icon" src="elementarno-icon.png" width="144" height="144" alt="">Элементарно!</a></li>
+      <li><a href="#panel"><img class="icon" src="panel-icon.svg" width="144" height="144" alt="">Карта щитка</a></li>
+      <li><a href="#veil"><img class="icon" src="veil-icon.png" width="144" height="144" alt="">Veil</a></li>
+      <li><a href="#mazes"><img class="icon" src="mazes-icon.svg" width="144" height="144" alt="">Лабиринты</a></li>
+      <li><a href="#dusk"><img class="icon" src="dusk-icon.svg" width="144" height="144" alt="">Лабиринт Сумерек</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="app" id="electro">
+    <div class="wrap">
       <div class="about">
-        <img class="icon" src="electro-icon.png" width="72" height="72" alt="">
+        <img class="icon" src="electro-icon.png" width="84" height="84" alt="">
         <h2>Электробезопасность</h2>
-        <p>Тесты для проверки знаний: группы допуска II–V, промышленная безопасность, охрана труда. 18 тестов, больше 4300 вопросов с ответами и пояснениями.</p>
-        <a class="btn" href="https://www.rustore.ru/catalog/app/com.zetfrick.quizapp" aria-label="Электробезопасность: скачать в RuStore">Скачать в RuStore</a>
+        <p class="text">Тесты для проверки знаний: группы допуска II–V, промышленная безопасность, охрана труда. 18 тестов, больше 4300 вопросов с ответами и пояснениями.</p>
+        <div class="go">
+          <a class="btn" href="https://www.rustore.ru/catalog/app/com.zetfrick.quizapp" aria-label="Электробезопасность: скачать в RuStore">Скачать в RuStore</a>
+          <a class="policy" href="/privacy">Политика конфиденциальности</a>
+        </div>
       </div>
-      <div class="shots" tabindex="0" role="group" aria-label="Снимки экрана: Электробезопасность">
-        <img src="electro-1.webp" width="420" height="746" alt="">
-        <img src="electro-2.webp" width="420" height="746" alt="">
-        <img src="electro-3.webp" width="420" height="746" alt="">
+      <div class="phones" tabindex="0" role="group" aria-label="Снимки экрана: Электробезопасность">
+        <img src="electro-screen-1.webp" width="540" height="810" alt="Список тестов по электробезопасности">
+        <img src="electro-screen-2.webp" width="540" height="810" alt="Вопрос с верным и неверным ответом">
+        <img src="electro-screen-3.webp" width="540" height="810" alt="Результат экзамена: сдан на 90%">
       </div>
-    </article>
-    <article>
+    </div>
+  </section>
+  <section class="app flip" id="deadline">
+    <div class="wrap">
       <div class="about">
-        <img class="icon" src="deadline-icon.png" width="72" height="72" alt="">
+        <img class="icon" src="deadline-icon.png" width="84" height="84" alt="">
         <h2>Дедлайн</h2>
-        <p>Учёба на одном экране: расписание, сдачи, хвосты и файлы по предметам. Для вуза, колледжа и школы, без аккаунта и облака.</p>
-        <a class="btn" href="https://www.rustore.ru/catalog/app/ru.parta.app" aria-label="Дедлайн: скачать в RuStore">Скачать в RuStore</a>
+        <p class="text">Учёба на одном экране: расписание, сдачи, хвосты и файлы по предметам. Для вуза, колледжа и школы, без аккаунта и облака.</p>
+        <div class="go">
+          <a class="btn" href="https://www.rustore.ru/catalog/app/ru.parta.app" aria-label="Дедлайн: скачать в RuStore">Скачать в RuStore</a>
+        </div>
       </div>
-      <div class="shots" tabindex="0" role="group" aria-label="Снимки экрана: Дедлайн">
-        <img src="deadline-1.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="deadline-2.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="deadline-3.webp" width="420" height="746" alt="" loading="lazy">
+      <div class="phones" tabindex="0" role="group" aria-label="Снимки экрана: Дедлайн">
+        <img src="deadline-screen-1.webp" width="540" height="810" alt="Главный экран: пары, сдачи и хвосты на сегодня" loading="lazy">
+        <img src="deadline-screen-2.webp" width="540" height="810" alt="Расписание на день" loading="lazy">
+        <img src="deadline-screen-3.webp" width="540" height="810" alt="Список сдач" loading="lazy">
       </div>
-    </article>
-    <article>
+    </div>
+  </section>
+  <section class="app" id="elementarno">
+    <div class="wrap">
       <div class="about">
-        <img class="icon" src="elementarno-icon.png" width="72" height="72" alt="">
+        <img class="icon" src="elementarno-icon.png" width="84" height="84" alt="">
         <h2>Элементарно!</h2>
-        <p>Карманная химическая лаборатория: 2800 веществ, больше 6000 настоящих реакций, таблица Менделеева и подготовка к ОГЭ и ЕГЭ.</p>
-        <p class="soon">Готовится к выходу</p>
+        <p class="text">Карманная химическая лаборатория: 2800 веществ, больше 6000 настоящих реакций, таблица Менделеева и подготовка к ОГЭ и ЕГЭ.</p>
+        <div class="go">
+          <p class="soon">Готовится к выходу</p>
+          <a class="policy" href="/privacy-elementarno">Политика конфиденциальности</a>
+        </div>
       </div>
-      <div class="shots" tabindex="0" role="group" aria-label="Снимки экрана: Элементарно!">
-        <img src="elementarno-1.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="elementarno-2.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="elementarno-3.webp" width="420" height="746" alt="" loading="lazy">
+      <div class="phones" tabindex="0" role="group" aria-label="Снимки экрана: Элементарно!">
+        <img src="elementarno-screen-1.webp" width="540" height="810" alt="Опыт в колбе: натрий с водой" loading="lazy">
+        <img src="elementarno-screen-2.webp" width="540" height="810" alt="Молекула глюкозы" loading="lazy">
+        <img src="elementarno-screen-3.webp" width="540" height="810" alt="Железо: строение атома" loading="lazy">
       </div>
-    </article>
-    <article>
+    </div>
+  </section>
+  <section class="app flip" id="panel">
+    <div class="wrap">
       <div class="about">
-        <img class="icon" src="panel-icon.svg" width="72" height="72" alt="">
+        <img class="icon" src="panel-icon.svg" width="84" height="84" alt="">
         <h2>Карта щитка</h2>
-        <p>Подписи к автоматам, которые всегда под рукой. Сфотографируйте электрощиток, и когда погаснет свет, приложение покажет нужный автомат.</p>
-        <p class="soon">Готовится к выходу</p>
+        <p class="text">Подписи к автоматам, которые всегда под рукой. Сфотографируйте электрощиток, и когда погаснет свет, приложение покажет нужный автомат.</p>
+        <div class="go">
+          <p class="soon">Готовится к выходу</p>
+        </div>
       </div>
-      <div class="shots" tabindex="0" role="group" aria-label="Снимки экрана: Карта щитка">
-        <img src="panel-1.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="panel-2.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="panel-3.webp" width="420" height="746" alt="" loading="lazy">
+      <div class="phones" tabindex="0" role="group" aria-label="Снимки экрана: Карта щитка">
+        <img src="panel-screen-1.webp" width="540" height="810" alt="Помещения и их щитки" loading="lazy">
+        <img src="panel-screen-2.webp" width="540" height="810" alt="Поиск автомата по комнате" loading="lazy">
+        <img src="panel-screen-3.webp" width="540" height="810" alt="Нужный автомат подсвечен на фото" loading="lazy">
       </div>
-    </article>
-    <article>
+    </div>
+  </section>
+  <section class="app" id="veil">
+    <div class="wrap">
       <div class="about">
-        <img class="icon" src="veil-icon.png" width="72" height="72" alt="">
+        <img class="icon" src="veil-icon.png" width="84" height="84" alt="">
         <h2>Veil</h2>
-        <p>Мессенджер без серверов: без регистрации и номера телефона.</p>
-        <p class="soon">Готовится к выходу</p>
+        <p class="text">Мессенджер без серверов: без регистрации и номера телефона.</p>
+        <div class="go">
+          <p class="soon">Готовится к выходу</p>
+        </div>
       </div>
-      <div class="shots" tabindex="0" role="group" aria-label="Снимки экрана: Veil">
-        <img src="veil-1.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="veil-2.webp" width="420" height="746" alt="" loading="lazy">
-        <img src="veil-3.webp" width="420" height="746" alt="" loading="lazy">
+      <div class="phones" tabindex="0" role="group" aria-label="Снимки экрана: Veil">
+        <img src="veil-screen-1.webp" width="540" height="810" alt="Список чатов" loading="lazy">
+        <img src="veil-screen-2.webp" width="540" height="810" alt="Личный чат с фото" loading="lazy">
+        <img src="veil-screen-3.webp" width="540" height="810" alt="Групповой чат" loading="lazy">
       </div>
-    </article>
-    <section class="games">
-      <h2>Игры в разработке</h2>
-      <ul>
-        <li><img class="icon" src="mazes-icon.svg" width="72" height="72" alt=""><div><h3>Лабиринты</h3><p>Бесконечные уровни, лабиринт дня и режимы с туманом, ключами и башней.</p></div></li>
-        <li><img class="icon" src="dusk-icon.svg" width="72" height="72" alt=""><div><h3>Лабиринт Сумерек</h3><p>Трёхмерный лабиринт, стены которого перестраиваются с наступлением ночи.</p></div></li>
-      </ul>
+    </div>
+  </section>
+  <div class="games">
+    <section class="game" id="mazes">
+      <img src="mazes-icon.svg" width="380" height="380" alt="" loading="lazy">
+      <h2>Лабиринты</h2>
+      <p class="text">Бесконечные уровни, лабиринт дня и режимы с туманом, ключами и башней.</p>
+      <p class="soon">В разработке</p>
     </section>
-  </main>
-  <footer><a href="/privacy">Политика конфиденциальности «Электробезопасности»</a><br><a href="/privacy-elementarno">Политика конфиденциальности «Элементарно!»</a></footer>
-</div>
+    <section class="game" id="dusk">
+      <img src="dusk-icon.svg" width="380" height="380" alt="" loading="lazy">
+      <h2>Лабиринт Сумерек</h2>
+      <p class="text">Трёхмерный лабиринт, стены которого перестраиваются с наступлением ночи.</p>
+      <p class="soon">В разработке</p>
+    </section>
+  </div>
+</main>
+<footer class="bottom wrap">
+  <p>Вопросы и предложения: <a href="mailto:fsomenkov@inbox.ru">fsomenkov@inbox.ru</a></p>
+</footer>
 </body>
 </html>

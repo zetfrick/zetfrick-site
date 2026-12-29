@@ -7,7 +7,9 @@ const PORT = Number(process.env.PORT) || 3000;
 const ROOT = path.join(__dirname, 'public');
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -34,7 +36,7 @@ http.createServer((req, res) => {
   res.writeHead(file ? 200 : 404, {
     'Content-Type': file ? file.type : TYPES['.txt'],
     'Content-Length': body.length,
-    'Cache-Control': /\.(webp|png|svg)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
+    'Cache-Control': /\.(webp|png|svg|woff2)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
     'X-Content-Type-Options': 'nosniff',
   });
   res.end(req.method === 'HEAD' ? undefined : body);
