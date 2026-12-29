@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электробезопасность — тесты для подготовки к проверке знаний</title>
+<meta name="description" content="Приложение для Android: 18 тестов по электробезопасности, промышленной безопасности и охране труда с ответами и пояснениями.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#101a2e;--soft:#51607a;--line:#c9d2e3;--blue:#0d47a1;--on-blue:#fff;--ok:#2e7d32;--ok-bg:#e7f4e8;--bad:#b71c1c;--bad-bg:#fdeaea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e131d;--card:#171e2c;--ink:#e8edf7;--soft:#a3b0c8;--line:#34405a;--blue:#a9c5ff;--on-blue:#0b1c3d;--ok:#81c784;--ok-bg:#17301b;--bad:#ef9a9a;--bad-bg:#3a1a1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:600}
+header img{width:40px;height:40px;border-radius:10px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:40px 0 72px}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 20px;text-wrap:balance}
+.lead{color:var(--soft);font-size:1.12rem;margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--blue);color:var(--on-blue);padding:14px 24px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid #ffc107;outline-offset:3px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.quiz p{margin:0 0 16px}
+.quiz .q{font-weight:600}
+.quiz button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.quiz button:hover{border-color:var(--blue)}
+.quiz button.ok{border-color:var(--ok);background:var(--ok-bg)}
+.quiz button.bad{border-color:var(--bad);background:var(--bad-bg)}
+.quiz .note{color:var(--soft);font-size:.95rem;margin:14px 0 0;min-height:3.1em}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+figcaption{margin-top:12px;color:var(--soft)}
+dl{display:grid;grid-template-columns:15em 1fr;gap:14px 32px;margin:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--soft);font-size:.95rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:36px;padding:20px 0 48px}section{padding:40px 0}
+.shots{grid-template-columns:repeat(3,72%);overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding-bottom:8px}figure{scroll-snap-align:start}
+dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon.png" alt="" width="40" height="40">Электробезопасность</header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Тесты по электробезопасности с ответами</h1>
+        <p class="lead">Приложение для Android помогает подготовиться к проверке знаний: 18 тестов, больше 4300 вопросов, пояснения со ссылками на пункты правил. Работает без интернета.</p>
+        <a class="btn" href="https://www.rustore.ru/catalog/app/com.zetfrick.quizapp">Открыть в RuStore</a>
+      </div>
+      <div class="quiz">
+        <p class="q">На какой ток должны устанавливаться штепсельные розетки с защитным контактом в зданиях при трёхпроводной сети?</p>
+        <button type="button" data-ok>Не менее 10 А</button>
+        <button type="button">Не менее 20 А</button>
+        <button type="button">Не менее 30 А</button>
+        <button type="button">Не менее 50 А</button>
+        <p class="note" aria-live="polite">Вопрос из теста на IV группу. Выберите ответ.</p>
+      </div>
+    </div>
+    <section>
+      <h2>Как готовиться</h2>
+      <div class="shots">
+        <figure><img src="study.webp" width="540" height="1200" loading="lazy" alt="Вопрос с отмеченным правильным ответом"><figcaption>Учите вопросы с готовыми ответами или проверяйте себя без подсказок.</figcaption></figure>
+        <figure><img src="exam.webp" width="540" height="1200" loading="lazy" alt="Экран экзамена с таймером"><figcaption>Сдавайте пробный экзамен: число вопросов, время и лимит ошибок задаёте сами.</figcaption></figure>
+        <figure><img src="result.webp" width="540" height="1200" loading="lazy" alt="Результат экзамена и разбор ошибок"><figcaption>Разбирайте ошибки и повторяйте только те вопросы, где ошиблись.</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Какие тесты есть</h2>
+      <dl>
+        <dt>Группы допуска II–V</dt><dd>До 1000 В и до и выше 1000 В</dd>
+        <dt>Промышленная безопасность</dt><dd>А.1, Б.8.1.1, Б.8.1.4, В.2, Г.1.1</dd>
+        <dt>Энергетика</dt><dd>Г.2.1 тепловые электростанции, Г.2.2 электрические сети, Г.2.3 гидроэлектростанции, Г.2.4 возобновляемая энергетика</dd>
+        <dt>Охрана труда</dt><dd>Работы в электроустановках, первая помощь пострадавшим</dd>
+        <dt>Тепловая энергия</dt><dd>Потребители тепловой энергии</dd>
+      </dl>
+    </section>
+  </main>
+  <footer>Приложение не является официальным приложением Ростехнадзора или Минтруда России.</footer>
+</div>
+<script>
+const note = document.querySelector('.note');
+document.querySelectorAll('.quiz button').forEach((b) => b.addEventListener('click', () => {
+  const ok = 'ok' in b.dataset;
+  b.classList.add(ok ? 'ok' : 'bad');
+  note.textContent = ok ? 'Верно. Основание: п. 7.1.49 Правил устройства электроустановок.' : 'Неверно, попробуйте ещё раз.';
+}));
+</script>
+</body>
+</html>
