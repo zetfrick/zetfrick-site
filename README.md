@@ -8,6 +8,9 @@
 Политика конфиденциальности «Электробезопасности»: https://zetfrick.bothost.tech/privacy (`public/privacy.html`).
 Тот же текст лежит в `ElectroBezopasnost/tools/store-docs/publish.js`, менять нужно в обоих местах.
 
+Политика конфиденциальности «Элементарно!»: https://zetfrick.bothost.tech/privacy-elementarno (`public/privacy-elementarno.html`).
+Тот же текст лежит в `Elementarno/store/PUBLISH.docx`, менять нужно в обоих местах.
+
 - `index.js` — сервер на Node.js без зависимостей, порт 3000 (или из `PORT`);
 - `public/` — страница, картинки и `app-ads.txt`.
 

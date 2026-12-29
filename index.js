@@ -21,6 +21,7 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 files.set('/', files.get('/index.html'));
 files.set('/privacy', files.get('/privacy.html'));
+files.set('/privacy-elementarno', files.get('/privacy-elementarno.html'));
 
 http.createServer((req, res) => {
   const url = req.url.split('?')[0];
