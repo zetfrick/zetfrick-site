@@ -6,7 +6,7 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Время берётся с сервера: часы на телефоне зрителя могут врать.
-  const state = { year: Date.parse('2027-01-01T00:00:00+03:00'), end: Date.parse('2027-01-11T00:00:00+03:00'), round: 0, numbers: [] };
+  const state = { year: Date.parse('2027-01-01T00:00:00+03:00'), end: Date.parse('2027-01-09T00:00:00+03:00'), round: 0, numbers: [] };
   let shift = Date.now() - performance.now();
   const now = () => performance.now() + shift;
 

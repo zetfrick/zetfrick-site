@@ -6,7 +6,7 @@ const { DRAW_BEFORE, WAVES, WAVE } = require('./public/rozygrysh/logic.js');
 
 // RAFFLE_YEAR и RAFFLE_END нужны только для проверки на своём компьютере.
 const YEAR = Date.parse(process.env.RAFFLE_YEAR || '2027-01-01T00:00:00+03:00');
-const END = Date.parse(process.env.RAFFLE_END || '2027-01-11T00:00:00+03:00');
+const END = Date.parse(process.env.RAFFLE_END || '2027-01-09T00:00:00+03:00');
 
 const CHAIN = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971';
 const GENESIS = 1692803367000;
