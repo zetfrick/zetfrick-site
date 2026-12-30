@@ -33,6 +33,16 @@
     } catch { /* повторим на следующем круге */ }
   }
 
+  // Часовой пояс берётся из настроек устройства. Новый год у каждого наступает в его полночь,
+  // а конец розыгрыша один для всех: 00:00 по Москве, рядом показано то же время по часам посетителя.
+  const MOSCOW = -180;
+  const newYear = () => state.year + (new Date(state.year).getTimezoneOffset() - MOSCOW) * 60000;
+  if (new Date(state.end).getTimezoneOffset() !== MOSCOW) {
+    const day = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long' }).format(state.end);
+    const time = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit' }).format(state.end);
+    $('end-local').textContent = `У вас это ${day}, ${time}`;
+  }
+
   // Таймеры
   const UNITS = [['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
   const word = (n, [one, few, many]) => {
@@ -72,7 +82,7 @@
     };
   }
   const timers = [
-    makeTimer('timer-year', () => state.year, ['2', '0', '2', '7'], 'С Новым 2027 годом!', () => 'Пусть год будет щедрым на редкие карты, верных друзей и добрые новости'),
+    makeTimer('timer-year', newYear, ['2', '0', '2', '7'], 'С Новым 2027 годом!', () => 'Пусть год будет щедрым на редкие карты, верных друзей и добрые новости'),
     makeTimer('timer-end', () => state.end, ['🏆', '💎', '💎', '🏆'], 'Розыгрыш завершён', () => 'Спасибо, что были с нами! Пусть ваша карта принесёт удачу на весь год'),
   ];
 
@@ -218,7 +228,7 @@
     const next = layoutAt(t, state.end, state.numbers);
     if (!layout || next.some((card, place) => card !== layout[place])) deal(next);
     else describePlaces();
-    party('year', state.year, t);
+    party('year', newYear(), t);
     if (ended()) party('end', state.end, t);
     status(ended() ? 'Карты замерли, это окончательный расклад'
       : t >= state.end - HOLD_BEFORE ? 'Последняя раздача' : 'Карты меняются местами');
@@ -276,7 +286,7 @@
         left = !left && !(innerWidth > 760 && scrollY < 500);
         el.classList.toggle('left', left);
         // «С наступающим» говорим только до Нового года
-        if (wish === 0 && now() >= state.year) wish = 1;
+        if (wish === 0 && now() >= newYear()) wish = 1;
         $('wish').textContent = WISHES[wish];
         wish = (wish + 1) % WISHES.length;
         art.setDirection(1);
