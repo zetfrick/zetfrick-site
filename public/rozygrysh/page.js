@@ -232,7 +232,7 @@
     requestAnimationFrame(frame);
   }
 
-  // Дед Мороз выглядывает снизу то слева, то справа, машет и прячется
+  // Дед Мороз вылезает из трубы то слева, то справа, говорит пожелание и прячется
   const WISHES = [
     'С наступающим! Пусть удача сядет рядом с вами',
     'Пусть из каждого пака падает то, о чём мечтали',
@@ -247,9 +247,9 @@
   ];
   function frost() {
     const el = $('frost');
-    let left = false, wish = Math.floor(Math.random() * WISHES.length);
+    let art = null, left = false, wish = Math.floor(Math.random() * WISHES.length);
     const visit = () => {
-      if (!document.hidden && !calm.matches) {
+      if (art && !document.hidden && !calm.matches) {
         // Вверху страницы на широком экране слева кнопки, поэтому там он выходит справа
         left = !left && !(innerWidth > 760 && scrollY < 500);
         el.classList.toggle('left', left);
@@ -257,18 +257,81 @@
         if (wish === 0 && now() >= state.year) wish = 1;
         $('wish').textContent = WISHES[wish];
         wish = (wish + 1) % WISHES.length;
-        el.classList.add('here');
-        setTimeout(() => el.classList.remove('here'), 8000);
+        art.setDirection(1);
+        art.goToAndPlay(0, true);
+        el.classList.add('on', 'here');
+        // Прячется обратно в трубу: та же анимация задом наперёд
+        setTimeout(() => {
+          el.classList.remove('here');
+          art.setDirection(-1);
+          art.play();
+        }, 10000);
+        setTimeout(() => el.classList.remove('on'), 13000);
       }
       setTimeout(visit, 40000 + Math.random() * 30000);
     };
+    // Рисунок и проигрыватель грузятся после самой страницы, чтобы не задерживать карты
+    const load = () => {
+      const script = document.createElement('script');
+      script.src = '/rozygrysh/lottie.js';
+      script.onload = () => {
+        const player = window.lottie.loadAnimation({
+          container: $('frost-art'), path: '/rozygrysh/frost.json', autoplay: false, loop: false,
+          rendererSettings: { viewBoxSize: '74 28 150 229' },
+        });
+        player.addEventListener('DOMLoaded', () => {
+          // Слои снизу вверх: тень, руки, лицо, глаз, глаз, шапка, труба, снег. Голову и глаза оживляет CSS.
+          const wrap = (name, items) => {
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            g.setAttribute('class', name);
+            items[0].before(g);
+            g.append(...items);
+          };
+          const layers = [...$('frost-art').querySelector('svg > g').children];
+          wrap('nod', layers.slice(2, 6));
+          wrap('blink', layers.slice(3, 5));
+          art = player;
+        });
+      };
+      document.head.append(script);
+    };
+    if (!calm.matches) setTimeout(load, 2500);
     setTimeout(visit, 7000);
+  }
+
+  // Музыка: включается только кнопкой, файл грузится при первом включении
+  function music() {
+    const button = $('music');
+    const song = new Audio();
+    song.preload = 'none';
+    song.loop = true;
+    song.volume = 0.6;
+    song.src = '/rozygrysh/music.mp3';
+    let on = false;
+    const show = () => {
+      button.setAttribute('aria-pressed', on);
+      button.title = on ? 'Выключить музыку' : 'Включить музыку';
+    };
+    const play = () => song.play().catch((e) => {
+      if (e.name !== 'AbortError') { on = false; show(); }
+    });
+    button.addEventListener('click', () => {
+      on = !on;
+      show();
+      if (on) play(); else song.pause();
+    });
+    // Страницу свернули: музыка замолкает, вернулись: продолжается
+    document.addEventListener('visibilitychange', () => {
+      if (!on) return;
+      if (document.hidden) song.pause(); else play();
+    });
   }
 
   measure();
   new ResizeObserver(measure).observe(felt);
   snow();
   frost();
+  music();
   sync().then(() => {
     tick();
     setInterval(tick, 200);

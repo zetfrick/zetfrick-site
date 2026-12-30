@@ -16,6 +16,8 @@ const TYPES = {
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.mp3': 'audio/mpeg',
 };
 
 // Файлов мало, поэтому все читаются в память при старте; отдаётся только то, что есть в этом списке.
@@ -43,11 +45,29 @@ http.createServer((req, res) => {
   }
   const file = url === '/health' ? { type: TYPES['.txt'], body: Buffer.from('ok') } : files.get(url);
   const body = file ? file.body : Buffer.from('Страница не найдена');
-  res.writeHead(file ? 200 : 404, {
+  const headers = {
     'Content-Type': file ? file.type : TYPES['.txt'],
     'Content-Length': body.length,
-    'Cache-Control': /\.(webp|png|jpg|svg|woff2)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
+    'Cache-Control': /\.(webp|png|jpg|svg|woff2|mp3)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
     'X-Content-Type-Options': 'nosniff',
-  });
+  };
+  // Safari проигрывает звук, только если сервер умеет отдавать файл по частям
+  if (file && file.type === TYPES['.mp3']) {
+    headers['Accept-Ranges'] = 'bytes';
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      const from = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+      const to = range[1] && range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+      if (from > to) {
+        res.writeHead(416, { 'Content-Range': `bytes */${body.length}` });
+        return res.end();
+      }
+      headers['Content-Range'] = `bytes ${from}-${to}/${body.length}`;
+      headers['Content-Length'] = to - from + 1;
+      res.writeHead(206, headers);
+      return res.end(req.method === 'HEAD' ? undefined : body.subarray(from, to + 1));
+    }
+  }
+  res.writeHead(file ? 200 : 404, headers);
   res.end(req.method === 'HEAD' ? undefined : body);
 }).listen(PORT, '0.0.0.0', () => console.log(`Сайт запущен, порт ${PORT}, файлов: ${files.size}`));
