@@ -1,0 +1,146 @@
+@font-face{font-family:Rubik;src:url(/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Yeseva;src:url(/yeseva.woff2) format("woff2");font-display:swap}
+
+/* красный бархат, зелёное сукно, золото и чёрная шляпа с логотипа канала */
+:root{--velvet:#5b0f1d;--deep:#3a0811;--felt:#0f4a36;--felt-dark:#0a3426;--gold:#e2ab45;--light:#ffe3a3;--cream:#fdf1d3;--hat:#1b120c;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--velvet) linear-gradient(var(--deep),var(--velvet) 560px) no-repeat;color:var(--cream);font:400 1.0625rem/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,.timer h2,dialog h2{font-family:Yeseva,Georgia,serif;font-weight:400}
+a{color:var(--light);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.wide{max-width:1360px;margin:0 auto;padding:0 24px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* Дед Мороз выглядывает из-за нижнего края */
+.frost{position:fixed;z-index:15;right:clamp(0px,3vw,48px);bottom:-6px;pointer-events:none;visibility:hidden;transform:translateY(105%);transition:transform 1.6s cubic-bezier(.3,.9,.4,1),visibility 0s 1.6s}
+.frost.left{right:auto;left:clamp(0px,3vw,48px)}
+.frost.left svg{transform:scaleX(-1)}
+.frost.here{visibility:visible;transform:none;transition:transform 1.6s cubic-bezier(.3,.9,.4,1),visibility 0s}
+.frost svg{display:block;overflow:visible;width:clamp(180px,21vw,290px);height:auto;filter:drop-shadow(0 6px 12px rgb(0 0 0/.45))}
+#wish{position:absolute;right:calc(100% - 34px);bottom:58%;width:max-content;max-width:min(250px,calc(100vw - 190px));padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--cream);color:var(--hat);font-weight:600;font-size:1rem;line-height:1.35;text-wrap:balance;box-shadow:0 8px 20px rgb(0 0 0/.4);opacity:0;transform:scale(.7);transform-origin:100% 100%;transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.left #wish{right:auto;left:calc(100% - 34px);border-radius:18px 18px 18px 4px;transform-origin:0 100%}
+.here #wish{opacity:1;transform:none;transition-delay:1.4s}
+.wave{transform-origin:196px 236px}
+.smile{transform-origin:126px 164px}
+.eyes{transform-origin:126px 118px}
+.here .wave{animation:wave 1.3s ease-in-out infinite alternate}
+.here .smile{animation:smile 1.8s ease-in-out infinite alternate}
+.here .eyes{animation:blink 3.4s infinite}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes smile{from{transform:scale(.88,.7)}to{transform:scale(1.06,1.08)}}
+@keyframes blink{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+
+/* салют поверх всего, но нажатиям не мешает */
+.party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+header,main{position:relative;z-index:1}
+
+/* ёлочная гирлянда, на ней висят шары с цифрами */
+.garland{position:absolute;z-index:2;top:-14px;left:0;right:0;height:100px;background:url(garland.svg) center top repeat-x;pointer-events:none;filter:drop-shadow(0 6px 6px rgb(0 0 0/.35))}
+.timers{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.timer{text-align:center}
+.balls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:264px}
+.ball{position:relative;padding-top:var(--drop);transform-origin:50% 0}
+.ball:nth-child(1){--drop:96px}
+.ball:nth-child(2){--drop:124px}
+.ball:nth-child(3){--drop:104px}
+.ball:nth-child(4){--drop:132px}
+.green .ball:nth-child(1){--drop:128px}
+.green .ball:nth-child(2){--drop:102px}
+.green .ball:nth-child(3){--drop:130px}
+.green .ball:nth-child(4){--drop:98px}
+.ball::before{content:"";position:absolute;left:50%;top:24px;height:calc(var(--drop) - 32px);border-left:2px solid var(--gold)}
+.ball::after{content:"";position:absolute;left:50%;top:calc(var(--drop) - 11px);width:22px;height:14px;margin-left:-11px;border-radius:4px 4px 1px 1px;background:linear-gradient(90deg,#9a6a1e,var(--light) 45%,#9a6a1e)}
+.glass{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:126px;aspect-ratio:1;margin:0 auto;border-radius:50%;line-height:1}
+.gold .glass{color:var(--hat);background:radial-gradient(circle at 34% 26%,#fff6d8 0 5%,#ffdf8f 17%,#e2ab45 52%,#a86f1d 88%,#c78c33);box-shadow:0 12px 22px rgb(0 0 0/.4)}
+.green .glass{color:var(--cream);background:radial-gradient(circle at 30% 17%,#c9f5dd 0 3%,#2a7a59 13%,#125c43 48%,#073224 88%,#17664b);box-shadow:0 12px 22px rgb(0 0 0/.4)}
+.num{font:600 clamp(2rem,4.6vw,3.3rem)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.unit{font-size:.875rem;font-weight:500;margin-top:4px}
+.timer h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin-top:18px}
+.timer p{color:#efcfa9;max-width:26em;margin:4px auto 0;text-wrap:balance}
+.done .unit{display:none}
+.done .num{font-size:clamp(2.6rem,6vw,4.4rem)}
+.gold.done .num{font-family:Yeseva,Georgia,serif;font-weight:400;letter-spacing:0}
+.green.done .num{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.timer.done h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--light)}
+.done .ball{animation:sway 3.6s ease-in-out infinite alternate}
+.done .ball:nth-child(even){animation-delay:-1.8s}
+.gold.done .glass{box-shadow:0 0 34px 4px rgb(255 214 120/.55),0 12px 22px rgb(0 0 0/.4)}
+.green.done .glass{box-shadow:0 0 34px 4px rgb(95 220 160/.4),0 12px 22px rgb(0 0 0/.4)}
+@keyframes sway{from{rotate:-2.6deg}to{rotate:2.6deg}}
+
+.intro{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center;padding-top:72px;padding-bottom:64px}
+.logo{display:block;width:100%;height:auto;clip-path:circle(46.6%)}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.06;color:var(--light);text-wrap:balance}
+.hosts{max-width:32em;margin-top:18px;font-size:clamp(1.125rem,2vw,1.375rem);font-weight:500;line-height:1.4;text-wrap:balance}
+.hosts a{font-weight:700}
+.lead{max-width:39em;margin-top:18px;font-size:1.125rem}
+.go{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.btn{display:inline-block;font:600 1.0625rem/1.2 Rubik,sans-serif;color:var(--light);background:transparent;border:2px solid var(--gold);border-radius:999px;padding:13px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:rgb(226 171 69/.18)}
+.btn.main{background:var(--gold);color:var(--hat)}
+.btn.main:hover{background:var(--light);border-color:var(--light)}
+
+/* карточный стол */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-bottom:18px}
+#status{font-weight:600;font-size:1.1875rem;color:var(--light)}
+#find{display:flex;align-items:center;gap:10px}
+#find .btn{padding:9px 18px}
+#place{width:6.2em;font:600 1.0625rem/1.2 Rubik,sans-serif;color:var(--hat);background:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:9px 14px}
+#place::placeholder{color:#7a6450}
+.table{border-radius:34px;padding:14px;background:linear-gradient(160deg,#8d4f22,#5a2c12 40%,#7b431d);box-shadow:0 0 0 3px var(--gold),0 26px 50px rgb(0 0 0/.45)}
+.felt{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:18px 12px;padding:26px 22px;border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#17654a,var(--felt) 55%,var(--felt-dark));box-shadow:inset 0 0 0 2px rgb(226 171 69/.5),inset 0 8px 26px rgb(0 0 0/.45)}
+.slot{border-radius:9px}
+.slot i{display:block;aspect-ratio:2/3;border-radius:8px;background:rgb(0 0 0/.18);box-shadow:inset 0 0 0 1px rgb(255 227 163/.22)}
+.slot b{display:block;width:2.9em;margin:7px auto 0;border-radius:5px;background:var(--gold);color:var(--hat);text-align:center;font-weight:700;font-size:1rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.slot.found{box-shadow:0 0 0 5px var(--light),0 0 34px 8px rgb(255 227 163/.6);background:rgb(255 227 163/.3)}
+.slot.found b{background:var(--light)}
+.playing{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;border-radius:7px;filter:drop-shadow(0 3px 4px rgb(0 0 0/.4))}
+.playing img{display:block;width:100%;height:100%;border-radius:7px}
+.playing.fly{z-index:5;filter:drop-shadow(0 18px 14px rgb(0 0 0/.5))}
+
+main{padding-bottom:72px}
+footer{position:relative;z-index:1;background:var(--deep);border-top:3px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;padding-top:32px;padding-bottom:32px}
+footer img{border-radius:15px}
+footer p{flex:1 1 240px;font-size:1.125rem;font-weight:500}
+
+dialog{width:min(352px,calc(100vw - 32px));max-height:calc(100dvh - 24px);border:3px solid var(--gold);border-radius:24px;padding:26px 28px 24px;background:var(--felt);color:var(--cream);text-align:center}
+dialog::backdrop{background:rgb(35 4 10/.8)}
+dialog img{display:block;width:auto;max-width:100%;height:min(432px,60dvh);margin:0 auto 16px}
+dialog h2{font-size:1.6rem;line-height:1.15;color:var(--light)}
+#card-place{font-weight:600;margin-top:10px}
+.close{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream);font-size:1.8rem;line-height:1;cursor:pointer}
+
+@media (max-width:1000px){
+  .timers{gap:28px}
+  .balls{gap:6px;height:232px}
+  .felt{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .wrap,.wide{padding-left:16px;padding-right:16px}
+  .timers{grid-template-columns:1fr;gap:0}
+  .balls{height:auto;padding-bottom:6px;gap:8px}
+  .glass{max-width:92px}
+  .num{font-size:2.1rem}
+  .unit{font-size:.75rem;margin-top:2px}
+  .gold .ball:nth-child(1),.gold .ball:nth-child(3){--drop:84px}
+  .gold .ball:nth-child(2),.gold .ball:nth-child(4){--drop:98px}
+  .green .ball:nth-child(1),.green .ball:nth-child(3){--drop:98px}
+  .green .ball:nth-child(2),.green .ball:nth-child(4){--drop:84px}
+  /* таймеры стоят друг под другом, поэтому у второго своя гирлянда */
+  .timer.green{position:relative;margin-top:26px}
+  .timer.green::before{content:"";position:absolute;z-index:2;top:-20px;left:-16px;right:-16px;height:110px;background:url(garland-full.svg) -300px top repeat-x;filter:drop-shadow(0 6px 6px rgb(0 0 0/.35))}
+  .timer h2{margin-top:10px}
+  .intro{grid-template-columns:1fr;gap:20px;padding-top:40px;padding-bottom:44px}
+  .logo{width:132px}
+  .go .btn{flex:1 1 100%;text-align:center}
+  footer .btn{flex:1 1 100%;text-align:center}
+  #find{width:100%}
+  #place{flex:1;min-width:0}
+  .table{padding:8px;border-radius:24px;margin:0 -8px}
+  .felt{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;padding:14px 10px;border-radius:17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.done .ball{animation:none}}
