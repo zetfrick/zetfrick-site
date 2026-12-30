@@ -172,16 +172,115 @@
       cards[card].setAttribute('aria-label', `${CARDS[card].name}, место ${place + 1}`);
       if (was < 0 || document.hidden) return;
       cards[card].getAnimations().forEach((a) => a.cancel());
-      fly(card, spots[was], spots[place], 3200, last ? 0 : Math.floor(order++ / 2) * 400);
+      fly(card, spots[was], spots[place], 3200, last ? 0 : Math.floor(order++ / 2) * 250);
     });
     layout = next;
     describePlaces();
+  }
+
+  // Память браузера: карта дня и любимая карта. В закрытом режиме она может быть недоступна.
+  const memory = {
+    get: (key) => { try { return localStorage.getItem('raffle-' + key); } catch { return null; } },
+    set: (key, value) => { try { if (value === null) localStorage.removeItem('raffle-' + key); else localStorage.setItem('raffle-' + key, value); } catch { /* останется до закрытия страницы */ } },
+  };
+  const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+  // Любимая карта: подсвечена на столе, над столом написано, где она лежит
+  const favHint = $('fav-text').textContent;
+  let fav = CARDS[memory.get('fav') ?? -1] ? Number(memory.get('fav')) : -1;
+  function showFav() {
+    cards.forEach((el, i) => el.classList.toggle('fav', i === fav));
+    $('fav-show').hidden = fav < 0;
+    describeFav();
+  }
+  function describeFav() {
+    const over = ended();
+    if (shown >= 0) setText($('fav-set'), shown === fav ? 'Больше не любимая' : 'Сделать любимой');
+    if (fav < 0) return setText($('fav-text'), over ? 'Нажмите на карту, чтобы рассмотреть её.' : favHint);
+    const name = `Ваша любимая карта «${CARDS[fav].name}»`;
+    setText($('fav-text'), over ? `${name} замерла на месте ${placeOf[fav] + 1}.` : `${name} сейчас на месте ${placeOf[fav] + 1}.`);
+  }
+  $('fav-set').addEventListener('click', () => {
+    fav = shown === fav ? -1 : shown;
+    memory.set('fav', fav < 0 ? null : String(fav));
+    showFav();
+    $('card').close();
+  });
+  $('fav-show').addEventListener('click', () => slots[placeOf[fav]].scrollIntoView({ block: 'center' }));
+
+  // На телефоне открывается меню отправки, на компьютере текст копируется
+  async function share(button, message) {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ text: message }).catch(() => {});
+    button.textContent = await navigator.clipboard.writeText(message).then(() => 'Текст скопирован', () => 'Не удалось скопировать');
+    setTimeout(() => { button.textContent = 'Поделиться'; }, 2500);
+  }
+
+  // Карта дня: у каждого посетителя свой порядок карт и предсказаний, новая открывается в его полночь
+  function dayCard() {
+    let seed = Number(memory.get('visitor'));
+    if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); memory.set('visitor', String(seed)); }
+    const shuffled = (length, salt) => {
+      let a = seed + salt;
+      const random = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const list = Array.from({ length }, (_, i) => i);
+      for (let i = length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      return list;
+    };
+    const cardOrder = shuffled(CARDS.length, 1), textOrder = shuffled(window.PREDICTIONS.length, 2);
+    let opened = Number(memory.get('day')) || 0, drawn = null;
+    const today = () => { const d = new Date(now()); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
+    const pick = (day) => ({ card: CARDS[cardOrder[day % cardOrder.length]], text: window.PREDICTIONS[textOrder[day % textOrder.length]] });
+    const start = $('day-text').textContent;
+    const image = () => {
+      if (drawn !== opened || opened !== today()) return;
+      const { card } = pick(opened);
+      const src = pictures.get(card.id);
+      if (src && $('day-img').src !== src) $('day-img').src = src;
+      $('day-flip').classList.toggle('open', Boolean(src));
+    };
+    const draw = () => {
+      const day = today(), open = opened === day;
+      if (drawn !== (open ? day : -1)) {
+        drawn = open ? day : -1;
+        $('day-open').hidden = open;
+        $('day-share').hidden = $('day-next').hidden = !open;
+        if (open) {
+          const { card, text } = pick(day);
+          const name = document.createElement('b');
+          name.textContent = card.name;
+          $('day-text').replaceChildren(name, text);
+          $('day-img').alt = card.name;
+        } else {
+          $('day-flip').classList.remove('open');
+          $('day-text').textContent = start;
+          $('day-img').alt = '';
+        }
+      }
+      if (!open) return;
+      image();
+      const d = new Date(now());
+      const left = Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 60000);
+      setText($('day-next'), `Новая карта через ${left >= 60 ? `${Math.floor(left / 60)}\u00a0ч\u00a0` : ''}${left % 60}\u00a0мин`);
+    };
+    $('day-open').addEventListener('click', () => {
+      opened = today();
+      memory.set('day', String(opened));
+      draw();
+      $('day-share').focus({ preventScroll: true });
+    });
+    $('day-share').addEventListener('click', () => {
+      const { card, text } = pick(opened);
+      share($('day-share'), `Моя карта дня: «${card.name}»\n${text}\n\nА что выпало вам? https://zetfrick.bothost.tech/rozygrysh`);
+    });
+    draw();
+    setInterval(draw, 1000);
   }
 
   // Поиск места и карта крупно
   let shown = -1, found = -1;
   const ended = () => finished(now(), state.end, state.numbers);
   function describePlaces() {
+    describeFav();
     if (shown >= 0) $('card-place').textContent = `${ended() ? 'Осталась на месте' : 'Сейчас на месте'} ${placeOf[shown] + 1}`;
   }
   function openCard(card) {
@@ -277,8 +376,39 @@
     'Улыбайтесь чаще, вам очень идёт',
     'Пусть плохое останется в старом году',
   ];
+  const CAUGHT = ['Лови снежок!', 'Хо-хо-хо!', 'Ой, щекотно!', 'Вы меня поймали!', 'Снежков хватит на всех', 'Осторожно, я в ударе!'];
+  // Снежок летит в экран, расплющивается и сползает
+  function snowball(from) {
+    const x = innerWidth * (0.3 + Math.random() * 0.4), y = innerHeight * (0.25 + Math.random() * 0.3);
+    const ball = document.createElement('div');
+    ball.className = 'snowball';
+    ball.style.left = from.x + 'px'; ball.style.top = from.y + 'px';
+    document.body.append(ball);
+    const dx = x - from.x, dy = y - from.y;
+    ball.animate([{ transform: 'none' }, { transform: `translate(${dx * 0.55}px,${dy * 0.55 - 90}px) scale(1.8)`, offset: 0.5 }, { transform: `translate(${dx}px,${dy}px) scale(4.6)` }], { duration: 620, easing: 'ease-in' }).onfinish = () => {
+      ball.remove();
+      const points = Array.from({ length: 26 }, (_, i) => { const a = (i + Math.random() * 0.5) / 26 * Math.PI * 2, r = i % 2 ? 48 + Math.random() * 24 : 74 + Math.random() * 62; return [140 + Math.cos(a) * r, 140 + Math.sin(a) * r]; });
+      const mid = ([a, b], [c, d]) => `${((a + c) / 2).toFixed(1)} ${((b + d) / 2).toFixed(1)}`;
+      const path = points.map((p, i) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid(p, points[(i + 1) % 26])}`).join('');
+      const drops = Array.from({ length: 14 }, () => { const a = Math.random() * 6.28, r = 92 + Math.random() * 42; return `<circle cx="${140 + Math.cos(a) * r}" cy="${140 + Math.sin(a) * r}" r="${3 + Math.random() * 6}"/>`; }).join('');
+      const lumps = Array.from({ length: 11 }, () => { const a = Math.random() * 6.28, r = Math.random() * 46, x = 140 + Math.cos(a) * r, y = 140 + Math.sin(a) * r, d = 7 + Math.random() * 11; return `<circle cx="${x + 2}" cy="${y + 3}" r="${d}" fill="#d3e0ed"/><circle cx="${x}" cy="${y}" r="${d}" fill="#fff"/>`; }).join('');
+      const splat = document.createElement('div');
+      splat.className = 'splat';
+      splat.style.left = x + 'px'; splat.style.top = y + 'px';
+      splat.innerHTML = `<svg viewBox="0 0 280 280" fill="#f4f9ff"><path d="M${mid(points[25], points[0])}${path}Z"/>${drops}${lumps}</svg>`;
+      document.body.append(splat);
+      splat.animate([{ transform: 'scale(.55)' }, { transform: 'scale(1.06)', offset: 0.06 }, { transform: 'none', offset: 0.12 }, { transform: 'none', opacity: 1, offset: 0.45 }, { transform: 'translateY(90px) scaleY(1.15)', opacity: 0 }], { duration: 2200, easing: 'ease-out' }).onfinish = () => splat.remove();
+    };
+  }
   function frost() {
     const el = $('frost');
+    let taps = 0;
+    $('frost-art').addEventListener('click', () => {
+      if (!el.classList.contains('here')) return;
+      const box = $('frost-art').getBoundingClientRect(), from = { x: box.left + box.width / 2, y: box.top + box.height * 0.45 };
+      $('wish').textContent = CAUGHT[taps % CAUGHT.length];
+      if (taps++ % 2) window.Party.pop(from.x, box.top); else snowball(from);
+    });
     let art = null, left = false, wish = Math.floor(Math.random() * WISHES.length);
     const visit = () => {
       if (art && !document.hidden && !calm.matches) {
@@ -366,6 +496,9 @@
   music();
   sync().then(() => {
     tick();
+    showFav();
+    dayCard();
+    window.GuessGame({ cards: CARDS, pictures, memory, share });
     setInterval(tick, 200);
     setInterval(sync, 5 * 60000);
   });

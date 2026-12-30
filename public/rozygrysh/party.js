@@ -101,5 +101,14 @@ window.Party = (() => {
     last = performance.now();
     requestAnimationFrame(frame);
   }
-  return { start };
+  // Горсть конфетти из одной точки
+  function pop(x, y) {
+    start(0);
+    if (!running) return;
+    for (let i = 0; i < 46; i++) {
+      const a = rand(-2.6, -0.55), v = rand(260, 720);
+      papers.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, turn: rand(0, 6), spin: rand(-9, 9), flip: rand(0, 6), fs: rand(5, 12), size: rand(6, 11), color: pick(COLORS) });
+    }
+  }
+  return { start, pop };
 })();
