@@ -27,6 +27,17 @@ for (const entry of fs.readdirSync(ROOT, { recursive: true })) {
   const type = TYPES[path.extname(name)];
   if (type) files.set('/' + name, { type, body: fs.readFileSync(path.join(ROOT, name)) });
 }
+// Хостинг отклоняет часть запросов, если их больше 80 сразу, поэтому картинки карт отдаются четырьмя пакетами.
+// Пакет: длина заголовка (4 байта), заголовок JSON [[id, размер], ...], затем сами картинки подряд.
+const PACKS = 4;
+const cardIds = [...new Set([...files.get('/rozygrysh/cards.js').body.toString().matchAll(/"id": (\d+)/g)].map((m) => m[1]))];
+for (let n = 0; n < PACKS; n++) {
+  const pics = cardIds.filter((_, i) => i % PACKS === n).map((id) => [id, files.get(`/rozygrysh/${id}.webp`).body]);
+  const head = Buffer.from(JSON.stringify(pics.map(([id, body]) => [id, body.length])));
+  const size = Buffer.alloc(4);
+  size.writeUInt32LE(head.length);
+  files.set(`/rozygrysh/cards-${n}.pack`, { type: 'application/octet-stream', body: Buffer.concat([size, head, ...pics.map((p) => p[1])]) });
+}
 files.set('/', files.get('/index.html'));
 files.set('/rozygrysh', files.get('/rozygrysh/index.html'));
 files.set('/rozygrysh/', files.get('/rozygrysh/index.html'));
@@ -48,7 +59,7 @@ http.createServer((req, res) => {
   const headers = {
     'Content-Type': file ? file.type : TYPES['.txt'],
     'Content-Length': body.length,
-    'Cache-Control': /\.(webp|png|jpg|svg|woff2|mp3)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
+    'Cache-Control': /\.(webp|png|jpg|svg|woff2|mp3|pack)$/.test(url) ? 'public, max-age=86400' : 'public, max-age=300',
     'X-Content-Type-Options': 'nosniff',
   };
   // Safari проигрывает звук, только если сервер умеет отдавать файл по частям

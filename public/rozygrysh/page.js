@@ -89,11 +89,33 @@
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'playing';
-    el.innerHTML = `<img src="/rozygrysh/${card.id}.webp" width="288" height="432" alt="" draggable="false">`;
+    el.innerHTML = `<img width="288" height="432" alt="" draggable="false">`;
     el.addEventListener('click', () => openCard(i));
     felt.append(el);
     return el;
   });
+  // Картинки карт приходят четырьмя пакетами: на сотню отдельных запросов хостинг отвечает отказом
+  const pictures = new Map();
+  async function loadPack(n, attempt = 0) {
+    try {
+      const res = await fetch(`/rozygrysh/cards-${n}.pack`);
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.arrayBuffer();
+      let at = 4 + new DataView(data).getUint32(0, true);
+      for (const [id, size] of JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, at - 4)))) {
+        pictures.set(Number(id), URL.createObjectURL(new Blob([new Uint8Array(data, at, size)], { type: 'image/webp' })));
+        at += size;
+      }
+      CARDS.forEach(({ id }, i) => {
+        const img = cards[i].firstChild;
+        if (!img.src && pictures.has(id)) img.src = pictures.get(id);
+      });
+    } catch {
+      setTimeout(loadPack, Math.min(15000, 1000 * 2 ** attempt) + Math.random() * 1000, n, attempt + 1);
+    }
+  }
+  [0, 1, 2, 3].forEach((n) => loadPack(n));
+
   const placeOf = new Array(N).fill(-1);
   let spots = [];
   let layout = null;
@@ -155,7 +177,7 @@
   function openCard(card) {
     shown = card;
     const { id, name, title, rank } = CARDS[card];
-    $('card-img').src = `/rozygrysh/${id}.webp`;
+    $('card-img').src = pictures.get(id) || `/rozygrysh/${id}.webp`;
     $('card-name').textContent = name;
     $('card-title').textContent = `${title}, ранг ${rank}`;
     describePlaces();

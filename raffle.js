@@ -40,4 +40,11 @@ setInterval(() => {
   if (!asking && numbers.length < WAVES && Date.now() >= DRAW + numbers.length * WAVE) ask(numbers.length);
 }, 300);
 
-module.exports = () => ({ now: Date.now(), year: YEAR, end: END, round: ROUND, numbers });
+// Проверка связи хостинга с drand при запуске: в /rozygrysh/state поле drand станет true.
+let drand = false;
+Promise.any(HOSTS.map(async (host) => {
+  const res = await fetch(`${host}/${CHAIN}/public/latest`, { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`${host}: ${res.status}`);
+})).then(() => { drand = true; }, () => console.log('Розыгрыш: нет связи с drand'));
+
+module.exports = () => ({ now: Date.now(), year: YEAR, end: END, round: ROUND, numbers, drand });
