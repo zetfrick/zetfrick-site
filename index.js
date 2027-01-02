@@ -43,6 +43,7 @@ files.set('/rozygrysh', files.get('/rozygrysh/index.html'));
 files.set('/rozygrysh/', files.get('/rozygrysh/index.html'));
 files.set('/privacy', files.get('/privacy.html'));
 files.set('/privacy-elementarno', files.get('/privacy-elementarno.html'));
+files.set('/privacy-mazes', files.get('/privacy-mazes.html'));
 
 http.createServer((req, res) => {
   const url = req.url.split('?')[0];

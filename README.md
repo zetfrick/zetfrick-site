@@ -9,6 +9,8 @@
 Тот же текст лежит в `ElectroBezopasnost/tools/store-docs/publish.js`, менять нужно в обоих местах.
 
 Политика конфиденциальности «Элементарно!»: https://zetfrick.bothost.tech/privacy-elementarno (`public/privacy-elementarno.html`).
+
+Политика конфиденциальности «Лабиринты»: https://zetfrick.bothost.tech/privacy-mazes (`public/privacy-mazes.html`, собирается из `MazeInfinity/tools/store_texts.py`).
 Тот же текст лежит в `Elementarno/store/PUBLISH.docx`, менять нужно в обоих местах.
 
 ## Новогодний розыгрыш
